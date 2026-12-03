@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS Pulse demo</title>
+<style>
+  :root { --ink: #1f2937; --mute: #6b7280; --line: #e5e7eb; --bg: #f3f4f6; --card: #fff; --accent: #1d4ed8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 "Inter", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  .bar { background: #232f3e; color: #fff; padding: 14px 20px; font-weight: 700; }
+  .bar span { font-weight: 400; opacity: .75; margin-left: 8px; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 120px; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  h1 em { font-style: normal; color: #f59e0b; }
+  h2 { font-size: 17px; margin: 28px 0 8px; }
+  .lead { color: var(--mute); margin: 0 0 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  ol { margin: 0; padding-left: 22px; }
+  ol li { margin: 6px 0; }
+  code, kbd { background: #eef0f3; border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f6f8fa; font-weight: 700; color: #374151; }
+  td:first-child { font-weight: 700; white-space: nowrap; }
+  .note { margin-top: 14px; font-size: 13px; color: var(--mute); }
+  @media (max-width: 600px) { th:nth-child(2), td:nth-child(2) { display: none; } }
+</style>
+</head>
+<body>
+<div class="bar">LMS Portal<span>PS Pulse demo · made-up data</span></div>
+<main>
+  <h1>Try PS <em>Pulse</em> with made-up Problem Solvers</h1>
+  <p class="lead">Nothing on this page talks to LMS or Roster. A fake backend answers every request after a short delay, and the clock starts at <b>Nights, 11/23/2026 22:04</b>.</p>
+
+  <div class="card">
+    <ol>
+      <li>Click the <b>PS</b> button, bottom-right. Rows show up as each AA is read.</li>
+      <li>Click <b>RPND</b> or <b>IB Dock</b> under <i>PS by area</i>, or a pill on the <i>Associates</i> row (Below Rate, Idle 15m+, …).</li>
+      <li>Type <code>em</code> in <b>Find an AA</b> and press Enter for <code>emersonq</code>'s <b>report card</b> (or click any login). Try <b>Nights / Days / Both</b>, <b>Last shift</b>, then <b>Zoom to</b> 21:00 – 22:30 on a shift for just that stretch, scan by scan.</li>
+      <li><b>Click a login</b> (say <code>emersonq</code>) for their <b>report card</b>. In the card, press <b>Last 7 days</b>, then click a shift for its timeline, hour by hour, every inactive block and every stretch of time off task.</li>
+      <li><b>Current Shift ▾ → Past Shift</b>, pick <code>11/22/2026</code> Nights in the 📅 box, then <b>Pull</b>.</li>
+      <li><b>Date Range</b>, <code>11/17/2026</code> → <code>11/23/2026</code>, Nights, then <b>Pull</b>. Each night adds in as it's read; hover a row for shift by shift, and try <b>CSV</b>.</li>
+      <li>In the 📅 box, type <code>avsample</code> under <i>Only these AAs</i> and <b>Pull</b>: straight to LMS, and the report card opens. Clear it to get everyone back.</li>
+      <li>On <code>dakotao</code> (NO LT), open <b>Add reason</b> and pick <i>Working in path</i>: the row turns gray, the BEHIND counts drop and an <b>Away</b> pill appears.</li>
+      <li>Tick <b>Filters ▾ → Show off PS</b> to see who's left off and why (<i>Not PS trained</i>, <i>Not on PS board</i>).</li>
+      <li><b>⚙ → Diagnostics</b> shows what was read and how long it took.</li>
+    </ol>
+    <p class="note">The made-up crew works both Days and Nights so every view has data. Settings and the Empl IDs it learns are kept in this browser's storage for the demo only.</p>
+  </div>
+
+  <h2>The made-up crew</h2>
+  <div class="card" style="padding:0;overflow:auto">
+    <table>
+      <thead><tr><th>Login</th><th>Roster</th><th>What they show</th></tr></thead>
+      <tbody>
+        <tr><td>avsample</td><td>RPND · PROBLEM-SOLVE · GARAGE</td><td>LT'd into IB PS and on rate</td></tr>
+        <tr><td>blairex</td><td>RPND · PROBLEM-SOLVE · EAST-JP</td><td>LT'd and scanning, but slow (below rate). On 11/23 left PS for STATION-10 at 20:00 (Past shift view)</td></tr>
+        <tr><td>caseyt</td><td>UIS · UIS-PS</td><td>OB PS (Sideline) at the 70 UPH goal</td></tr>
+        <tr><td>dakotao</td><td>RPND · PROBLEM-SOLVE · 10-11</td><td>Scans PS tools but is LT'd to Stow every third night: <b>NO LT</b></td></tr>
+        <tr><td>emersonq</td><td>RPND · PROBLEM-SOLVE · 12-13</td><td>LT'd into PS but stops scanning for a long stretch: <b>NOT PSing</b>, big idle block; OB PS trained on an IB zone (<i>no IB PS role</i>)</td></tr>
+        <tr><td>finleyz</td><td>UIS · UIS-PS</td><td>On a PS zone, never LT'd, never scans: <b>NO LT</b> with all of it off task</td></tr>
+        <tr><td>dockps</td><td>IB Dock · PROBLEM-SOLVE · DOCK-PS</td><td>The one IB Dock Problem Solver</td></tr>
+        <tr><td>stationx</td><td>RPND · STATION · STATION-10</td><td>LT'd into IB PS but placed at a station: <b>not counted</b> (tick <i>Show off PS</i>)</td></tr>
+        <tr><td>grayw</td><td>IB Dock · STOW · Zone-2</td><td>LT'd into PS for an hour, then Stow: <b>not counted</b></td></tr>
+        <tr><td>packaa</td><td>RPND · PROBLEM-SOLVE · WEST-JP</td><td>On a PS zone but only Pack roles on Roster: <b>Not PS trained</b>, not counted</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script>
+  // Demo only: a running clock that starts at the fake live night, Tampermonkey stand-ins, and a fake LMS / Roster.
+  (function () {
+    var RealDate = Date, started = RealDate.now(), FIXED = new RealDate(2026, 10, 23, 22, 4, 0).getTime();
+    var now = function () { return FIXED + (RealDate.now() - started); };
+    class DemoDate extends RealDate {
+      constructor(...args) { if (args.length) super(...args); else super(now()); }
+      static now() { return now(); }
+    }
+    window.Date = DemoDate;
+    window.__PSP_DEMO__ = true;
+    var KEY = 'psp-demo:';
+    window.GM_getValue = function (k, d) { try { var v = localStorage.getItem(KEY + k); return v == null ? d : v; } catch (e) { return d; } };
+    window.GM_setValue = function (k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) { /* private window */ } };
+    window.GM_setClipboard = function (text) {
+      var fallback = function () { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } finally { t.remove(); } };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(fallback); else fallback();
+    };
+    // Every LMS / Roster request is answered by the fake backend after a short, random delay.
+    window.GM_xmlhttpRequest = function (o) {
+      setTimeout(function () {
+        var r = window.PSPFixtures.handle(o.url);
+        o.onload({ status: r.status, finalUrl: o.url, responseText: r.body });
+      }, 120 + Math.random() * 380);
+    };
+  })();
+</script>
+<script src="ps-pulse-fixtures.js"></script>
+<script src="../PS_Pulse.user.js"></script>
+</body>
+</html>

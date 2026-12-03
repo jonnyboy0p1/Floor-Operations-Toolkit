@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WYA – SITE1 IB</title>
+<script>
+  // Apply the saved theme before the page paints, so there's no flash of the wrong one
+  try {
+    const t = localStorage.getItem('wya-theme');
+    if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
+  } catch { /* storage blocked: follow the system */ }
+</script>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --border: #dde1e6;
+    --text: #1b1f24;
+    --muted: #5f6b7a;
+    --accent: #ff9900;
+    --open-bg: #e6f4ea;
+    --open-fg: #1e7a3c;
+    --closed-bg: #eef0f3;
+    --closed-fg: #6b7280;
+    --ps: #2563eb;
+    --iq: #7c3aed;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12151a;
+      --surface: #1b2027;
+      --border: #2c333d;
+      --text: #e6e9ee;
+      --muted: #9aa5b4;
+      --open-bg: #16321f;
+      --open-fg: #6fd593;
+      --closed-bg: #232931;
+      --closed-fg: #8b95a3;
+      --ps: #6c9cff;
+      --iq: #b08cff;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12151a;
+    --surface: #1b2027;
+    --border: #2c333d;
+    --text: #e6e9ee;
+    --muted: #9aa5b4;
+    --open-bg: #16321f;
+    --open-fg: #6fd593;
+    --closed-bg: #232931;
+    --closed-fg: #8b95a3;
+    --ps: #6c9cff;
+    --iq: #b08cff;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 16px 0;
+  }
+  .brand { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .brand h1 { margin: 0; font-size: 20px; }
+  .brand span { color: var(--muted); font-size: 13px; }
+  .theme-btn {
+    margin-left: auto;
+    appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font: inherit; font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .theme-btn:hover { border-color: var(--muted); }
+  .theme-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  nav.tabs { display: flex; gap: 4px; margin-top: 12px; overflow-x: auto; }
+  nav.tabs button {
+    appearance: none;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  nav.tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  .panel[hidden] { display: none; }
+
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .summary { color: var(--muted); font-size: 13px; }
+  .toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .toggle button {
+    appearance: none; border: 0; background: var(--surface); color: var(--muted);
+    font: inherit; font-size: 13px; padding: 6px 12px; cursor: pointer;
+  }
+  .toggle button[aria-pressed="true"] { background: var(--text); color: var(--surface); }
+
+  section.group { margin-bottom: 24px; }
+  .group-head { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+  .group-head h2 { margin: 0; font-size: 16px; }
+  .group-head .tag {
+    font-size: 11px; font-weight: 700; letter-spacing: .04em;
+    padding: 2px 8px; border-radius: 999px; color: #fff;
+  }
+  .group-head .src { color: var(--muted); font-size: 12px; margin-left: auto; }
+  .group-head .src a { color: inherit; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--c);
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .card.closed { opacity: .65; }
+  .card .name { font-weight: 700; font-size: 15px; }
+  .card .sub { color: var(--muted); font-size: 12px; }
+  .card .meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+  .status { font-weight: 600; padding: 1px 8px; border-radius: 999px; }
+  .status.open { background: var(--open-bg); color: var(--open-fg); }
+  .status.closed { background: var(--closed-bg); color: var(--closed-fg); }
+
+  footer { color: var(--muted); font-size: 12px; padding: 0 16px 24px; max-width: 1100px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>WYA</h1>
+    <span>SITE1 · Inbound</span>
+    <button class="theme-btn" id="theme-btn" type="button"></button>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="quality">Quality</button>
+  </nav>
+</header>
+
+<main>
+  <div class="panel" id="panel-quality" role="tabpanel">
+    <div class="toolbar">
+      <div class="summary" id="quality-summary"></div>
+      <div class="toggle" role="group" aria-label="Filter locations">
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="open" aria-pressed="false">Open only</button>
+      </div>
+    </div>
+    <div id="quality-groups"></div>
+  </div>
+</main>
+
+<footer>
+  Locations taken from the Roster roster layouts (SITE1 IB RPND → PROBLEM-SOLVE, and SITE1 IB IQ) on 2026-10-19.
+  "Open" / "Closed" is the zone's availability in Roster at that time; slots are the zone's capacity in Roster.
+</footer>
+
+<script>
+  // Snapshot of Roster layouts: /layout/api/site1/ib/{area}/sections_zones/
+  const QUALITY_GROUPS = [
+    {
+      key: 'ps',
+      title: 'Problem Solve',
+      tag: 'PS',
+      color: 'var(--ps)',
+      source: 'https://roster.example.net/roster/site1/ib/rpnd/',
+      sourceLabel: 'RPND · PROBLEM-SOLVE',
+      locations: [
+        { name: 'NPC-LINE-1', slots: 1, open: true },
+        { name: 'NON-CON',    slots: 2, open: false },
+        { name: 'GARAGE',     slots: 3, open: true },
+        { name: 'EAST-JP',    slots: 2, open: true },
+        { name: 'WEST-JP',    slots: 2, open: true },
+        { name: '8-9',        slots: 1, open: false, sub: 'Lines 8–9' },
+        { name: '10-11',      slots: 1, open: true,  sub: 'Lines 10–11' },
+        { name: '12-13',      slots: 1, open: false, sub: 'Lines 12–13' },
+        { name: '14-15',      slots: 1, open: true,  sub: 'Lines 14–15' },
+      ],
+    },
+    {
+      key: 'iq',
+      title: 'Inbound Quality',
+      tag: 'IQ',
+      color: 'var(--iq)',
+      source: 'https://roster.example.net/roster/site1/ib/iq/',
+      sourceLabel: 'IQ',
+      locations: [
+        { name: 'ISS',         slots: 4, open: true, sub: 'ICVR · Damages · Gatekeeper' },
+        { name: 'ATAC',        slots: 1, open: true },
+        { name: 'IOL',         slots: 1, open: true },
+        { name: 'Author',      slots: 1, open: true },
+        { name: 'Cycle-Count', slots: 2, open: false },
+        { name: 'PR-Audit',    slots: 1, open: true },
+        { name: 'Recon',       slots: 1, open: true },
+        { name: 'Amnesty',     slots: 1, open: true },
+        { name: 'Auditor',     slots: 1, open: true, sub: 'Piles' },
+      ],
+    },
+  ];
+
+  let filter = 'all';
+
+  function el(tag, attrs = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') node.className = v;
+      else if (k === 'style') node.style.cssText = v;
+      else node.setAttribute(k, v);
+    }
+    for (const c of children) if (c != null) node.append(c);
+    return node;
+  }
+
+  function renderQuality() {
+    const root = document.getElementById('quality-groups');
+    root.replaceChildren();
+    let total = 0, open = 0;
+
+    for (const g of QUALITY_GROUPS) {
+      const locs = g.locations.filter(l => filter === 'all' || l.open);
+      total += g.locations.length;
+      open += g.locations.filter(l => l.open).length;
+
+      const head = el('div', { class: 'group-head' },
+        el('span', { class: 'tag', style: `background:${g.color}` }, g.tag),
+        el('h2', {}, `${g.title} (${locs.length})`),
+        el('span', { class: 'src' }, el('a', { href: g.source, target: '_blank', rel: 'noopener' }, g.sourceLabel)),
+      );
+
+      const grid = el('div', { class: 'grid' });
+      for (const l of locs) {
+        grid.append(el('div', { class: 'card' + (l.open ? '' : ' closed'), style: `--c:${g.color}` },
+          el('div', { class: 'name' }, l.name),
+          l.sub ? el('div', { class: 'sub' }, l.sub) : null,
+          el('div', { class: 'meta' },
+            el('span', {}, `${l.slots} slot${l.slots === 1 ? '' : 's'}`),
+            el('span', { class: 'status ' + (l.open ? 'open' : 'closed') }, l.open ? 'Open' : 'Closed'),
+          ),
+        ));
+      }
+
+      root.append(el('section', { class: 'group' }, head, grid));
+    }
+
+    document.getElementById('quality-summary').textContent =
+      `${total} locations · ${open} open · ${total - open} closed`;
+  }
+
+  document.querySelectorAll('.toggle button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      filter = btn.dataset.filter;
+      document.querySelectorAll('.toggle button').forEach(b =>
+        b.setAttribute('aria-pressed', String(b === btn)));
+      renderQuality();
+    });
+  });
+
+  document.querySelectorAll('nav.tabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('nav.tabs button').forEach(b =>
+        b.setAttribute('aria-selected', String(b === btn)));
+      document.querySelectorAll('.panel').forEach(p =>
+        p.hidden = p.id !== 'panel-' + btn.dataset.tab);
+    });
+  });
+
+  // ---------- theme: Auto (follow the system) → Dark → Light, same labels and storage key as the Roster script ----------
+  const THEME_KEY = 'wya-theme';
+  const THEMES = ['auto', 'dark', 'light'];
+  const THEME_LABELS = { auto: '🌓 Auto', dark: '🌙 Dark', light: '☀️ Light' };
+  const THEME_HINTS = { auto: 'matches your system', dark: 'always dark', light: 'always light' };
+  const themeBtn = document.getElementById('theme-btn');
+
+  function readTheme() {
+    try { const v = localStorage.getItem(THEME_KEY); if (THEMES.includes(v)) return v; } catch { /* ignore */ }
+    return 'auto';
+  }
+
+  function applyTheme(mode) {
+    if (mode === 'auto') delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = mode;
+    themeBtn.textContent = THEME_LABELS[mode];
+    themeBtn.title = `Theme: ${THEME_HINTS[mode]} – click to switch`;
+    themeBtn.setAttribute('aria-label', `Theme: ${mode}. Click to switch.`);
+  }
+
+  let themeMode = readTheme();
+  applyTheme(themeMode);
+  themeBtn.addEventListener('click', () => {
+    themeMode = THEMES[(THEMES.indexOf(themeMode) + 1) % THEMES.length];
+    try { localStorage.setItem(THEME_KEY, themeMode); } catch { /* ignore */ }
+    applyTheme(themeMode);
+  });
+  // Other open WYA tabs follow along
+  window.addEventListener('storage', e => {
+    if (e.key === THEME_KEY) { themeMode = THEMES.includes(e.newValue) ? e.newValue : 'auto'; applyTheme(themeMode); }
+  });
+
+  renderQuality();
+</script>
+</body>
+</html>
